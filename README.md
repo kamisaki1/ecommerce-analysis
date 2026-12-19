@@ -1,25 +1,32 @@
-# E-commerce Sales Analysis | Análise de Vendas de E-commerce
+# E-commerce Sales Analysis (Olist) | Análise de Vendas de E-commerce
 
-**EN:** End-to-end analysis of e-commerce orders: revenue trends, top categories, and customer segmentation (RFM-style), using Python (pandas, seaborn).
-**PT:** Análise completa de pedidos de e-commerce: tendência de receita, categorias líderes e segmentação de clientes.
+**EN:** End-to-end analysis of ~96k delivered orders from the public Brazilian Olist dataset (2016–2018): revenue trends, top categories and customer concentration. Built with Python (pandas, seaborn).
+**PT:** Análise de ~96 mil pedidos entregues do dataset público da Olist (2016–2018): tendência de receita, categorias e concentração de clientes.
 
-## Business questions / Perguntas de negócio
-1. How does revenue evolve month to month? Is there seasonality?
-2. Which categories drive revenue?
-3. How concentrated is revenue among top customers?
-4. What share of customers buy again?
+## Key findings / Principais resultados
+- **Revenue:** R$ 13.2M in delivered orders; peak in **Nov 2017 (Black Friday)**.
+- **Categories:** fragmented. Top category (health & beauty) is only **9%** of revenue.
+- **Concentration:** top 25% of customers generate **63%** of revenue.
+- **Retention:** only **3%** of customers purchased more than once, a clear repeat-purchase opportunity.
 
-## Run
+## Charts
+![Monthly revenue](images/1_monthly_revenue.png)
+![Top categories](images/2_category.png)
+![Customer segments](images/3_segments.png)
+
+## How to run / Como rodar
+1. Download the dataset from Kaggle: [Brazilian E-Commerce by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) and unzip the CSVs into `raw/`.
+2. Install and run:
 ```
 pip install pandas matplotlib seaborn numpy
-python analysis.py
+python build_orders.py   # builds data/orders.csv
+python analysis.py       # prints metrics and saves charts to images/
 ```
-Put the real dataset in `data/orders.csv` (e.g. Kaggle "Brazilian E-Commerce Public Dataset by Olist", merged into the columns listed in `analysis.py`). Without it, sample data is generated.
 
-## Next steps (você é avançado em Excel!)
-- Build an Excel dashboard (Pivot Tables + slicers) from the same data and compare.
-- Convert `analysis.py` to a Jupyter notebook with written insights.
-- Add SQL queries for the same questions.
+## Files
+- `build_orders.py`: merges raw Olist tables into `data/orders.csv`
+- `analysis.py`: analysis and charts
+- `images/`: generated charts
 
-## Insights
-_Fill in with real numbers after running on real data._
+## Next steps
+Excel PivotTable dashboard, Jupyter notebook version, SQL queries.
